@@ -53,7 +53,7 @@ One line per source: the app, what to look for, and which pipeline and stage a n
 - Booking tool (Calendly): discovery call bookings go to Sales at Call booked.
 - Email enquiries (Gmail): replies to Jane's offers and website enquiries go to Sales at In conversation.
 - Email marketing form (Kit): "Free Strategy Session" form. New sign-ups go to Sales at New enquiry.
-- LinkedIn (Kondo): positive replies to Jane's outreach go to Sales at In conversation.
+- LinkedIn: positive replies to Jane's outreach go to Sales at In conversation.
 - Ignore: anyone pitching their own services, existing clients, suppliers.
 
 ## Where leads are (optional)
@@ -72,12 +72,23 @@ Tick the ones Jane uses. Anything not ticked is skipped.
 - [x] Quiz tool: ScoreApp
 - [x] Email marketing: Kit
 - [x] Meeting notes: Fathom, and Google Meet notes from gemini-notes@google.com
-- [x] LinkedIn inbox: Kondo (Business plan; a Kondo tab must be open in Chrome during the run)
+- [x] LinkedIn: Unipile (or: Kondo, Business plan, with a Kondo tab open in Chrome during the run; or: none)
 - [ ] LinkedIn in a browser
 - [ ] Documents folder
 - [x] Payment emails from: Stripe
 
-## LinkedIn inbox details (if Kondo is on)
+## LinkedIn details
+
+Fill in the part for the route Jane uses and leave the other out.
+
+**If LinkedIn is read through Unipile**
+
+- My LinkedIn account in Unipile: Jane Example (acc_xxxxxxxx). The run reads it and may draft for it.
+- Team accounts to read (optional, read only, never drafted on): Sam Helper (acc_yyyyyyyy), who sends Jane's website outreach. Replies go in the report under Sam's name.
+- Company page inboxes to read (optional): none
+- Most LinkedIn profiles looked up per run: 20
+
+**If LinkedIn is read through Kondo**
 
 - My LinkedIn profile URN: 123456789
 - Most chats Jane fetches from LinkedIn per run: 5
@@ -102,7 +113,7 @@ So drafts never repeat it.
 ## Drafting
 
 - Voice: the "jane-voice" skill (or: the Google Doc "Jane Voice Profile")
-- Drafts on: email, LinkedIn
+- Drafts on: email, LinkedIn (with Unipile, LinkedIn drafts go in the report and a CRM task for Jane to copy and send; with Kondo, into the Kondo chat)
 - Most drafts per run: 5
 - Booking link: https://calendly.com/jane-example/discovery
 - Email sign-off: none; Gmail adds my signature
@@ -116,11 +127,11 @@ So drafts never repeat it.
 
 - Prospect folders: Google Drive, Shared drives > Sales > Prospects (one folder per person)
 - When someone becomes a client, their folder moves to: Shared drives > Clients
-- Read-only sheets: (any sheet the run may read but never change, and what it's for)
+- Read-only sheets: (any sheet the run may read but never change, and what it's for, for example an outreach tracker showing who has accepted a connection request and been sent a first message)
 
 ## Never contact
 
-- (names or emails of anyone the run must never draft for)
+- (names, emails or LinkedIn URLs of anyone the run must never draft for. With Unipile this list is the only do-not-message record; with Kondo, a DO NOT MESSAGE label also counts.)
 
 ## Anything else
 

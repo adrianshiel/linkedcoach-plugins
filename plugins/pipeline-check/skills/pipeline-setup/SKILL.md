@@ -20,7 +20,7 @@ You're setting up the daily pipeline check (the `pipeline-check` skill) for this
 Look at the tools available in this chat and list, in one short message, which of these are connected and which aren't:
 
 - **Required:** the Less Annoying CRM connector (`crm_*` tools) and Google Drive.
-- **Lead sources and channels:** email (Gmail or Outlook), calendar, booking tool (Calendly, OnceHub or similar), quiz tool (ScoreApp or similar), email marketing (Kit or similar), meeting notes (Fathom, Wispr Flow, Fireflies, Otter, Google Meet notes by email), LinkedIn inbox (Kondo), payment emails.
+- **Lead sources and channels:** email (Gmail or Outlook), calendar, booking tool (Calendly, OnceHub or similar), quiz tool (ScoreApp or similar), email marketing (Kit or similar), meeting notes (Fathom, Wispr Flow, Fireflies, Otter, Google Meet notes by email), LinkedIn (Unipile or Kondo), payment emails.
 
 If the CRM connector is missing, stop and say: "Connect the CRM first: Customize, Plugins, Pipeline Check, Connectors, then connect less-annoying-crm with your Less Annoying CRM API key. Then start a new chat and run setup again." If Google Drive is missing, ask them to connect it and start again.
 
@@ -58,14 +58,28 @@ For each connected lead source, read what's there and ask which pipeline and sta
 - **Booking tool:** list their event types. Ask which are sales calls and which pipeline each goes to. Take the booking link (the public scheduling URL, never an API address) from the main discovery-call event type.
 - **Email marketing:** list their forms. Long lists are normal, so pre-sort them into "looks like a lead form" (enquiry, call, audit, offer or request forms, especially paid ones), "looks like a lead magnet or newsletter" (free downloads, newsletter, workshop sign-ups) and "can't tell". Show the first group and the "can't tell" group; take the lead-magnet group as not creating leads unless they say otherwise. For each lead form, ask which pipeline and stage a new person goes into: someone who paid (a paid audit or offer) is warmer than a free download and usually starts at a later stage.
 - **Email:** ask what an enquiry looks like for them (replies to their offers, website contact form, referrals).
-- **LinkedIn inbox:** positive replies to their outreach.
+- **LinkedIn:** positive replies to their outreach.
 - Ask who to ignore: people pitching their own services, existing clients, suppliers, anyone else.
 
 ## 6. Where leads are
 
 Ask which countries or regions they sell to, and which to discard. Anywhere else is added to the CRM but flagged, not drafted for. If they sell everywhere, leave the section out.
 
-## 7. LinkedIn inbox (only if Kondo is connected)
+## 7. LinkedIn
+
+Ask which route they use. If both are connected, use Unipile: it doesn't depend on a browser tab. Write the route in the settings ("LinkedIn: Unipile", "LinkedIn: Kondo" or "LinkedIn: none").
+
+**Unipile** (the Unipile tools are in this chat):
+
+1. Call `listAccounts`. Show the LinkedIn accounts by name and status. Ask which one is theirs. Write its name and account ID in the settings; never show the ID to the user.
+2. If their account isn't listed or isn't "running", stop this part and say: "Your LinkedIn account needs connecting in Unipile first. LinkedCoach does this with you." Leave LinkedIn off in the settings for now and carry on.
+3. If other accounts are listed, ask whether any belong to team members whose LinkedIn replies the check should read (for example someone who sends their outreach). Those are read only: the check logs their replies and reports them under that person's name, and never drafts on them.
+4. Ask whether any company page inboxes should be read. Usually not.
+5. Most LinkedIn profiles looked up per run: 20, unless they want fewer.
+6. Explain in one line: LinkedIn has no draft folder through Unipile, so LinkedIn drafts arrive in the daily report and as a CRM task, ready to copy into LinkedIn and send.
+7. Ask whether anyone must never be messaged on LinkedIn, and add them to **Never contact**. Unipile has no labels, so that list is the only record.
+
+**Kondo** (the Kondo tools are in this chat):
 
 1. Call `read_status`. If no Kondo tab is connected, ask them to open the Kondo web app in Chrome and keep it open, then try again.
 2. Call `list_inbox` with limit 1. The `profileUrn` in the result is the user's own LinkedIn profile URN. Write it in the settings; never show it to the user.
@@ -84,7 +98,7 @@ Ask whether they talk to leads on WhatsApp, text or phone. The check can't read 
 ## 10. Drafting
 
 1. **Voice:** search their Google Drive for a voice profile (titles containing "Voice Profile" or "Voice"), or a voice skill in this chat. Confirm which one. If there's none, say drafts will be switched off until a voice profile exists, and leave the Today list and CRM updates on.
-2. Which channels to draft on: email, LinkedIn, or both.
+2. Which channels to draft on: email, LinkedIn, or both. With Unipile, LinkedIn drafts come in the report and a CRM task, not in LinkedIn itself.
 3. Most drafts per run: 5 unless they want fewer.
 4. Email sign-off: usually none, because their email adds the signature. Ask.
 5. Phrases never to use. Always include "just checking in", "just touching base", "just following up"; add any of theirs.
@@ -92,7 +106,7 @@ Ask whether they talk to leads on WhatsApp, text or phone. The check can't read 
 ## 11. Clean-up, documents, never contact
 
 - **Clean-up:** set to "preview only". Say it stays that way for at least the first week, and LinkedCoach switches it on with them once the previews look right.
-- **Documents (optional):** do they keep a folder per prospect in Google Drive? If yes, get the folder (search Drive and confirm), and where client folders go once someone signs. Any sheets the check may read but must never change.
+- **Documents (optional):** do they keep a folder per prospect in Google Drive? If yes, get the folder (search Drive and confirm), and where client folders go once someone signs. Any sheets the check may read but must never change, such as an outreach tracker.
 - **Never contact:** anyone the check must never draft for.
 - **Anything else:** any rule of theirs that doesn't fit above.
 
@@ -110,7 +124,7 @@ Go through the report with them. Fix anything wrong in the settings document str
 
 ## 14. Schedule it
 
-Ask what time it should run each weekday, in their time zone. Suggest a time when they're normally at their desk with Chrome open, so the Kondo tab is there.
+Ask what time it should run each weekday, in their time zone. With Kondo, suggest a time when they're normally at their desk with Chrome open, so the Kondo tab is there. With Unipile any time works; suggest one shortly before they usually deal with follow-ups.
 
 If a scheduling tool is available in this chat, create a weekday scheduled task named "Daily pipeline check" with exactly this instruction, with the settings link filled in:
 
@@ -123,4 +137,4 @@ Then tell them two things:
 1. Open the task's settings and set approvals to automatic ("Automatically approve"). Without that, the run stops at its first CRM update, because nobody is there to approve it.
 2. Every report ends with the line "Pipeline Check playbook" and a version number. If that line is missing, the check didn't run properly: tell LinkedCoach.
 
-Finish with one line: what time the first run is, and that a Kondo tab needs to be open in Chrome then.
+Finish with one line: what time the first run is, and, with Kondo only, that a Kondo tab needs to be open in Chrome then. With Unipile, add that the Unipile connection in Claude has to be signed in again from time to time (up to every 30 days): if a report says "Unipile needs signing in again", they reconnect it in Claude's connector settings.
