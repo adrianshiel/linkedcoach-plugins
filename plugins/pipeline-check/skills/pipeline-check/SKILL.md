@@ -85,7 +85,7 @@ At most the number of drafts the settings allow (5 if not set), on the channel w
 
 - **Email:** a draft reply in the existing thread, or a new email if there's no thread. Check existing drafts first: if the user already has an unsent draft in a thread with that person, even only on copy, don't draft for them on any channel; say "your draft to [name] is still unsent" and quote its first line. Follow the settings on sign-offs.
 - **LinkedIn:** only on the user's own LinkedIn account, never on a read-only account. Read the chat fresh in this run immediately before drafting, so you never draft after a message the user sent directly in LinkedIn. Where the draft goes depends on the route:
-  - **Unipile:** LinkedIn has no draft folder. Put the full draft text in the report under "LinkedIn replies to send", and create a CRM task on the contact with `crm_create_task`: name "Reply on LinkedIn: [first name]", due today, with the draft text and the chat link in the description. If an open task with that name already exists for the contact, don't draft again; say the earlier draft is still waiting and quote its first line from the task.
+  - **Unipile:** LinkedIn has no draft folder. Put the full draft text in the report under "LinkedIn replies to send", and create a CRM task on the contact with `crm_create_task`: name "Reply on LinkedIn: [first name]", due today, with the draft text and the full chat link (see "Chat links" in `references/apps.md`) in the description. If an open task with that name already exists for the contact, don't draft again; say the earlier draft is still waiting and quote its first line from the task.
   - **Kondo:** a Kondo draft in the chat, as `references/apps.md` describes.
 - **WhatsApp, text, or any channel you can't read:** never draft.
 
@@ -131,7 +131,7 @@ For the rest of the run, put notes, tasks and moves on the record a preview says
 End with a short report: direct, in the user's language from the settings, no preamble, no praise, light structure. Use these sections and leave out any that are empty:
 
 - **Today:** the ranked list. For each: name, pipeline and stage, days waiting, the channel of the last contact, what to do, and "email draft ready" or "LinkedIn draft below" (Unipile) or "LinkedIn draft ready" (Kondo) if you drafted one.
-- **LinkedIn replies to send** (Unipile only): for each draft, the person's name, the chat link, and the full draft text, ready to copy into LinkedIn.
+- **LinkedIn replies to send** (Unipile only): for each draft, the person's name, then the full chat link on its own line exactly as "Chat links" in `references/apps.md` describes, then the full draft text, ready to copy into LinkedIn.
 - **Team LinkedIn accounts:** replies on read-only accounts, one line each: whose account, who replied, what they said in a few words, and what you logged.
 - **Updated in the CRM:** one line per change you made (added, moved, note, task, label).
 - **Needs your decision:** suggested closes, leads outside the accepted locations, unclear cases. End it with "Clean-up found (nothing deleted)" in preview-only mode, or "Clean-up done" in allowed mode: one line each saying what would be or was removed, what was kept and what was copied across.
@@ -141,4 +141,4 @@ If you wrote drafts, finish with this exact line, and only if it's true: "Drafts
 
 If there's nothing in Today, nothing needs a decision and no clean-up, the whole report is one line saying the pipeline is up to date.
 
-Always end the report with this exact line, on its own, so the user can see which playbook ran: "Pipeline Check playbook 0.3.0"
+Always end the report with this exact line, on its own, so the user can see which playbook ran: "Pipeline Check playbook 0.3.1"

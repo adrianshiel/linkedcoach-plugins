@@ -61,7 +61,7 @@ When you find a classic chat and the contact's "LinkedIn chat thread" field is e
 
 **Team accounts.** Read them the same way, never draft on them, and say in each CRM note whose account the conversation is on.
 
-**Drafts.** LinkedIn has no draft folder through Unipile. Drafts go in the report and in a CRM task, as the skill's step 6 says. For the chat link in the report, use the thread link above for classic chats; for Sales Navigator chats, give the person's profile link and say the conversation is in the Sales Navigator inbox.
+**Drafts.** LinkedIn has no draft folder through Unipile. Drafts go in the report and in a CRM task, as the skill's step 6 says. **Chat links.** For a classic chat, the link is `https://www.linkedin.com/messaging/thread/` + the chat ID without `CLASSIC_` + `/`, with every `=` in the ID written as `%3D`, for example `https://www.linkedin.com/messaging/thread/2-MDIy...XzEwMA%3D%3D/`. Write it out in full, starting with https://, as plain text on its own line: never only the ID, never shortened, never hidden behind link text. Writing `=` as `%3D` stops the link being cut off when it's clicked; LinkedIn opens both forms. For a Sales Navigator chat, give the person's full profile link instead and say the conversation is in the Sales Navigator inbox.
 
 **Do not message.** Unipile has no labels. Use the **Never contact** list in the settings. An entry's LinkedIn URL may hold the person's ID (starts ACo) or their name, so compare it with both the chat's user ID and the profile URL before drafting for anyone.
 
