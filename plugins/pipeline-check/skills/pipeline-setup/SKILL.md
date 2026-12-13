@@ -24,12 +24,14 @@ Look at the tools available in this chat.
 
 - `crm_*` tools (for example `crm_list_pipelines`): **Less Annoying CRM**. Card: `less-annoying-crm.md`.
 - HubSpot's tools (`search_crm_objects`, `manage_crm_objects`, `discover_hubspot_schema`): **HubSpot**. Card: `hubspot.md`.
+- KitBoard's tools (`list_boards`, `search_people`, `place_person_on_board`): **KitBoard**. Card: `kitboard.md`.
 - Any other connector whose tools read and write contacts and deals, opportunities or pipeline cards: **another CRM**. Card: `other.md`, and you'll build its tool map in step 3.
 
 If there's more than one, ask which CRM they keep their sales pipeline in. If there's none, stop and tell them how to connect theirs, then to start a new chat and say "set up my pipeline check" again:
 
 - Less Annoying CRM: Customize, Plugins, Pipeline Check, Connectors, then connect less-annoying-crm and paste a Less Annoying CRM API key (in Less Annoying CRM: Settings, then Programmer API).
 - HubSpot: Customize, Connectors, Browse connectors, HubSpot, Connect.
+- KitBoard: in KitBoard, Settings, Integrations, copy the "MCP for AI Assistants" link. In Claude: Customize, Connectors, Add custom connector, name it KitBoard, paste the link, Connect and sign in.
 - Anything else: Customize, Connectors, then their CRM in Browse connectors if it's listed, or Add custom connector with the connector address from their CRM's help pages. If their CRM has no Claude connector, the check can't run on it: say so plainly, and that Less Annoying CRM and HubSpot are the two it's tested on.
 
 **Everything else.** List, in one short message, which of these are connected and which aren't:
@@ -58,6 +60,10 @@ Then, for every CRM:
 7. **HubSpot only:**
    - **Legal basis.** Some HubSpot accounts (those set up for GDPR) refuse new contacts without a "legal basis for processing". Read the `hs_legal_basis` property with `get_properties`. If the account requires it, ask which basis the check should give new leads it adds, and show the options. It's their legal decision: don't pick one for them, and note that people who come in through their own forms usually already have one set there.
    - **Confirmations.** HubSpot's connector asks for a yes on every change. A scheduled run has nobody to say yes, so ask in plain words: "Each morning the check adds new leads, logs notes and tasks, and moves deals when the rules say so. HubSpot normally asks you to approve each one. Do you want to let the check make those changes without asking?" If yes, write the waiver line in the settings. If no, the check makes no HubSpot changes and lists them for them instead.
+
+8. **KitBoard only:**
+   - **Kit tags.** Ask whether any Board's Stages are linked to Kit tags (in KitBoard: Board settings, Link this board). If they are, explain in plain words: "When the check moves someone into a linked Stage, Kit adds that tag, and any Kit automation that starts from the tag will run." Write which Boards are linked in the settings, and keep the stage moves in step 4 to ones they're happy to trigger.
+   - **Email needed.** KitBoard needs an email for every Person, so leads with no email (for example a LinkedIn-only conversation) are listed for them rather than added.
 
 ## 4. Stage moves the check may make on its own
 
@@ -123,7 +129,7 @@ Ask whether they talk to leads on WhatsApp, text or phone. The check can't read 
 
 ## 12. Write the settings document
 
-1. Write the whole document in Markdown, following `settings-template.md` section by section, with their real values and no example values left in. Leave out optional sections that don't apply, the apps they don't use, and the CRM parts for other CRMs.
+1. Write the whole document in Markdown, following `settings-template.md` section by section, with their real values and no example values left in. Write every app under "Apps switched on" as ON or OFF in capitals, never as a tick box: Google Docs drops tick boxes. Leave out optional sections that don't apply, the apps they don't use, and the CRM parts for other CRMs.
 2. Create it in their Google Drive as a Google Doc: `create_file` with `contentMimeType` "text/markdown", the Markdown as `textContent`, and title "Pipeline Check Settings". If they named a folder, put it there.
 3. Give them the link and a five-line summary: CRM and pipelines covered, lead sources, apps on, drafting on or off, clean-up. Tell them they can edit the doc any time, and the next run picks the change up.
 

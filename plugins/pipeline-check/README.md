@@ -14,6 +14,7 @@ A daily check of your sales pipeline, run by Claude on a schedule. Each run:
 | | CRMs |
 | --- | --- |
 | **Tested** | Less Annoying CRM (through the LinkedCoach connector included in this plugin), HubSpot (HubSpot's own connector, Free plan and above) |
+| **Card written, writes not yet tested** | KitBoard (KitBoard's own connector). Reading is tested. |
 | **Best effort** | Any other CRM with a Claude connector that can read and update your pipeline. Setup checks what its connector can do and switches off anything it can't. Clean-up is a report only. |
 | **Won't work** | CRMs with no Claude connector |
 

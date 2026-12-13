@@ -16,7 +16,7 @@ Below is every section, with what it means. Sections marked optional can be left
 
 ## CRM
 
-- CRM: HubSpot (or: Less Annoying CRM; or another CRM by name, with its connector's name)
+- CRM: HubSpot (or: Less Annoying CRM; or KitBoard; or another CRM by name, with its connector's name)
 - Pipelines covered: Sales (only the pipelines listed under Pipelines below)
 - Fields the check may fill: LinkedIn URL, LinkedIn chat thread, Google Drive Folder Link (only list the ones that exist in the CRM, by their exact name)
 
@@ -24,6 +24,10 @@ Below is every section, with what it means. Sections marked optional can be left
 
 - Legal basis for new contacts: Legitimate interest – prospect/lead (only if the account asks for one; leave the line out if it doesn't)
 - HubSpot confirmations: waived for this check's own changes (new leads, notes, tasks, stage moves, fields). Without this line the check makes no HubSpot changes and lists them for Jane instead.
+
+**KitBoard only**
+
+- Boards with Stages linked to Kit tags: (name them, or "none")
 
 **Any other CRM: tool map**
 
@@ -85,18 +89,18 @@ One line per source: the app, what to look for, and which pipeline and stage a n
 
 ## Apps switched on
 
-Tick the ones Jane uses. Anything not ticked is skipped.
+One line per app, starting with ON or OFF in capitals. Don't use tick boxes: Google Docs drops them, and then nobody can tell an app that's on from one that's off. An OFF app is skipped.
 
-- [x] Email: Gmail
-- [x] Calendar: Google Calendar
-- [x] Booking tool: Calendly
-- [x] Quiz tool: ScoreApp
-- [x] Email marketing: Kit
-- [x] Meeting notes: Fathom, and Google Meet notes from gemini-notes@google.com
-- [x] LinkedIn: Unipile, set up by LinkedCoach (or: none)
-- [ ] LinkedIn in a browser
-- [ ] Documents folder
-- [x] Payment emails from: Stripe
+- ON: Email: Gmail
+- ON: Calendar: Google Calendar
+- ON: Booking tool: Calendly
+- ON: Quiz tool: ScoreApp
+- ON: Email marketing: Kit
+- ON: Meeting notes: Fathom, and Google Meet notes from gemini-notes@google.com
+- ON: LinkedIn: Unipile, set up by LinkedCoach (or OFF: LinkedIn)
+- OFF: LinkedIn in a browser
+- OFF: Documents folder
+- ON: Payment emails from: Stripe
 
 ## LinkedIn details (Unipile only)
 

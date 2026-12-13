@@ -15,7 +15,7 @@ Everything specific to this user lives in their settings document: their name, t
 
 1. Read the settings document in full (Google Drive `read_file_content` for a Google Doc).
 2. If you can't find or read it, stop. Write a one-line report: "Pipeline check didn't run: I couldn't read your settings document." Never guess settings.
-3. Read the CRM card for the CRM the settings name, in `references/crm/`: `less-annoying-crm.md`, `hubspot.md`, or `other.md` for any other CRM (the settings then hold a tool map). If the settings name no CRM, it's Less Annoying CRM.
+3. Read the CRM card for the CRM the settings name, in `references/crm/`: `less-annoying-crm.md`, `hubspot.md`, `kitboard.md`, or `other.md` for any other CRM (the settings then hold a tool map). If the settings name no CRM, it's Less Annoying CRM.
 4. `references/settings-template.md` explains every section of the settings. Read it if a section is unclear.
 
 Wherever this skill says "the settings", it means that document. Where the settings and this skill disagree, the settings win, except for the hard rules at the end, which nothing overrides.
@@ -24,7 +24,7 @@ Show every time in the user's time zone from the settings.
 
 ## Words used here
 
-- **Deal:** one person's place in one pipeline. Less Annoying CRM calls it a pipeline item, HubSpot a deal, other CRMs an opportunity or a card.
+- **Deal:** one person's place in one pipeline. Less Annoying CRM calls it a pipeline item, HubSpot a deal, KitBoard a Person's place on a Board, other CRMs an opportunity or a card.
 - **CRM jobs:** the nine things this check does in a CRM. The CRM card says which tool does each one.
   1. List pipelines and stages
   2. List open deals
@@ -48,7 +48,7 @@ Never tell the user to send an existing draft you haven't read. If you mention a
 
 - **CRM:** as the CRM card says. Start with job 1.
 - **LinkedIn:** the settings say **Unipile** or **none**. With Unipile, follow its section in `references/apps.md`. If the settings say Unipile but its tools aren't in this run, or every call to it fails, say so in one line under "Couldn't check" and treat LinkedIn as unread: don't count anyone as silent on LinkedIn and don't draft on LinkedIn. With none (or if the settings still name Kondo, which this check no longer reads), treat LinkedIn as unread in the same way, and say once under "Couldn't check": "LinkedIn isn't connected, so LinkedIn conversations weren't checked."
-- **Every other app** (email, calendar, booking tool, quiz tool, email marketing, meeting notes, browser, documents, payments): use only the ones the settings switch on, and follow `references/apps.md` for how to read each one safely. If the settings switch an app on but its tools aren't in this run, say so in one line under "Couldn't check".
+- **Every other app** (email, calendar, booking tool, quiz tool, email marketing, meeting notes, browser, documents, payments): use only the ones the settings switch on (marked ON, or listed with the app's name; an app listed with no name and no ON is off), and follow `references/apps.md` for how to read each one safely. If the settings switch an app on but its tools aren't in this run, say so in one line under "Couldn't check".
 - If a connector fails, carry on with the rest and say which source you couldn't check. Never retry a failing tool more than twice.
 
 ## Steps
@@ -149,4 +149,4 @@ If you wrote drafts, finish with this exact line, and only if it's true: "Drafts
 
 If there's nothing in Today, nothing needs a decision and no clean-up, the whole report is one line saying the pipeline is up to date.
 
-Always end the report with this exact line, on its own, so the user can see which playbook ran: "Pipeline Check playbook 0.4.0"
+Always end the report with this exact line, on its own, so the user can see which playbook ran: "Pipeline Check playbook 0.4.1"
