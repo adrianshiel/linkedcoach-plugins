@@ -48,12 +48,12 @@ Unipile holds each LinkedIn session on its own servers, so nothing depends on a 
 
 **Finding a lead's chat**, in this order:
 
-1. If the CRM contact has a "LinkedIn chat thread" field like `https://www.linkedin.com/messaging/thread/2-abc.../`, the chat ID is `CLASSIC_` followed by the part after /thread/ without the trailing slash. Call `getMessagesList` with it. If that comes back not found, go on to the next step.
+1. If the CRM contact has a LinkedIn chat thread field (named in the settings) like `https://www.linkedin.com/messaging/thread/2-abc.../`, the chat ID is `CLASSIC_` followed by the part after /thread/ without the trailing slash. Call `getMessagesList` with it. If that comes back not found, go on to the next step.
 2. If the contact has a LinkedIn URL, take the part after /in/ (without the trailing slash) and call `getUserProfile` with it as `user_id`. Its `id` (starts ACo) goes to `getUserChat`, which returns the chat IDs and inboxes. No chat means there has been no conversation on that account.
 3. If a read-only sheet from the settings gives the person's LinkedIn ID (it starts ACo), pass it straight to `getUserChat`.
 4. Otherwise, match by name against the chat lists from "What's new". A name match alone is enough to read the chat, but check the headline against what the CRM knows before logging anything.
 
-When you find a classic chat and the contact's "LinkedIn chat thread" field is empty, save `https://www.linkedin.com/messaging/thread/[chat ID without CLASSIC_]/` to it with `crm_update_contact`, if the CRM has that field. If the LinkedIn URL is empty, save the `profile_url` from `getUserProfile` (the one with their name in it, not the ACo one).
+When you find a classic chat and the contact's LinkedIn chat thread field is empty, save `https://www.linkedin.com/messaging/thread/[chat ID without CLASSIC_]/` to it (CRM job 9), if the settings name that field. If the LinkedIn URL is empty, save the `profile_url` from `getUserProfile` (the one with their name in it, not the ACo one).
 
 **Reading a chat.** `getMessagesList` returns the newest messages first: 20 is enough to see the latest contact both ways; page back with `cursor` only if you need older history to draft. `is_sender` true means the account owner sent it. Messages with `is_event` true are LinkedIn system events, not real contact. Unipile reads LinkedIn live, so messages the user sent directly in LinkedIn are there; still read the chat again immediately before drafting, in case the user replied during the run.
 
@@ -61,33 +61,11 @@ When you find a classic chat and the contact's "LinkedIn chat thread" field is e
 
 **Team accounts.** Read them the same way, never draft on them, and say in each CRM note whose account the conversation is on.
 
-**Drafts.** LinkedIn has no draft folder through Unipile. Drafts go in the report and in a CRM task, as the skill's step 6 says. **Chat links.** For a classic chat, the link is `https://www.linkedin.com/messaging/thread/` + the chat ID without `CLASSIC_` + `/`, with every `=` in the ID written as `%3D`, for example `https://www.linkedin.com/messaging/thread/2-MDIy...XzEwMA%3D%3D/`. Write it out in full, starting with https://, as plain text on its own line: never only the ID, never shortened, never hidden behind link text. Writing `=` as `%3D` stops the link being cut off when it's clicked; LinkedIn opens both forms. For a Sales Navigator chat, give the person's full profile link instead and say the conversation is in the Sales Navigator inbox.
+**Drafts.** LinkedIn has no draft folder through Unipile. Drafts go in the report and in a CRM task, as the skill's step 6 says.
+
+**Chat links.** For a classic chat, the link is `https://www.linkedin.com/messaging/thread/` + the chat ID without `CLASSIC_` + `/`, with every `=` in the ID written as `%3D`, for example `https://www.linkedin.com/messaging/thread/2-MDIy...XzEwMA%3D%3D/`. Write it out in full, starting with https://, as plain text on its own line: never only the ID, never shortened, never hidden behind link text. Writing `=` as `%3D` stops the link being cut off when it's clicked; LinkedIn opens both forms. For a Sales Navigator chat, give the person's full profile link instead and say the conversation is in the Sales Navigator inbox.
 
 **Do not message.** Unipile has no labels. Use the **Never contact** list in the settings. An entry's LinkedIn URL may hold the person's ID (starts ACo) or their name, so compare it with both the chat's user ID and the profile URL before drafting for anyone.
-
-## LinkedIn through Kondo
-
-Kondo works only while the user has a normal browser tab of the Kondo web app open. If a call says no tab is connected, wait about a minute and try once more. If it still fails, write one line under "Couldn't check": "LinkedIn inbox wasn't reachable at HH:MM." Don't explain setup.
-
-Kondo's stored messages are often empty, and then a search by name finds nobody even when the chat exists. Look chats up in this order:
-
-1. If the CRM contact has a "LinkedIn chat thread" field, take the thread key from it (the part after /thread/, without the trailing slash) and call `read_chat` with the user's LinkedIn profile URN from the settings and that key.
-2. Otherwise try `list_chats` by name (view everything), then by their LinkedIn profile URL. When you find the chat, save its thread URL to the contact's "LinkedIn chat thread" field with `crm_update_contact`, if the CRM has that field.
-3. To see what's new without fetching every chat from LinkedIn, call `list_inbox` for "all", "archive" and "reminder" (limit 50 each) and compare each pipeline chat's latest activity with the latest contact already logged in the CRM. Many users archive a chat or set a reminder after every interaction, so pipeline chats are often there.
-4. If `read_chat` comes back empty or with only one or two messages, and the chat has activity newer than the CRM's last note (or you need the history to draft), use `load_chat`, then `read_chat` again.
-5. Messages the user sends directly in LinkedIn can be missing from Kondo until the chat is fetched. So before drafting for someone on LinkedIn, and before listing someone as waiting on the user's reply, run `load_chat` and `read_chat` again, even if the stored copy looks complete.
-
-Also use `list_inbox` with an "after" time and the views for chats needing the user's reply and chats awaiting the other person's reply, to catch new people.
-
-**Protect the user's LinkedIn account.** Some Kondo tools call LinkedIn directly, and too much of that can get the account restricted.
-
-- Read from stored messages with `list_chats` (without `linkedin: true`), `list_inbox` and `read_chat`.
-- Use `load_chat` only as above, and never more than the limit in the settings (5 if not set). Decide who gets the fetches before you make the first one, in this order: people waiting on the user's reply (warmest pipeline stage first), then pipeline people with new activity since the CRM's last note, then new people from step 2, and last anyone waiting on the other person's reply. If you need more, list the people you couldn't load under "Couldn't check" and don't draft for them on LinkedIn.
-- Never use `list_connections`, `list_invites`, `set_invite_response`, `set_chat_archived`, or `list_chats` with `linkedin: true`.
-
-**Drafts:** use `set_chat_draft`, only if the chat has no draft already (check the draft inbox). Kondo can't show the text of a saved draft: if a chat is in the draft inbox, don't draft for that person on any channel and say "there's an unsent draft in [name]'s LinkedIn chat that I couldn't read". If the person isn't a 1st-degree connection there's no chat to draft in: say so and suggest a connection request.
-
-**Labels:** only if the settings define stage labels. Call `list_inboxes` once per run to get label keys by name; never hard-code them. Use `set_chat_label` with "add" or "remove", never "replace". Only label the chat of someone in the CRM pipeline, and only after reading that chat in this run. A chat carries at most one stage label: when the stage changes, remove the old one and add the new one. Never add or remove the labels the settings list as the user's own. If a label you need doesn't exist, don't create it; say so under "Needs your decision". List every label change under "Updated in the CRM".
 
 ## LinkedIn in a browser
 

@@ -16,8 +16,29 @@ Below is every section, with what it means. Sections marked optional can be left
 
 ## CRM
 
-- CRM: Less Annoying CRM, through the shared connector
-- Custom fields that exist: LinkedIn URL, LinkedIn chat thread, Google Drive Folder Link (only list the ones you've created)
+- CRM: HubSpot (or: Less Annoying CRM; or another CRM by name, with its connector's name)
+- Pipelines covered: Sales (only the pipelines listed under Pipelines below)
+- Fields the check may fill: LinkedIn URL, LinkedIn chat thread, Google Drive Folder Link (only list the ones that exist in the CRM, by their exact name)
+
+**HubSpot only**
+
+- Legal basis for new contacts: Legitimate interest – prospect/lead (only if the account asks for one; leave the line out if it doesn't)
+- HubSpot confirmations: waived for this check's own changes (new leads, notes, tasks, stage moves, fields). Without this line the check makes no HubSpot changes and lists them for Jane instead.
+
+**Any other CRM: tool map**
+
+One line per job: the connector's tool, how to call it, or "not available".
+
+1. List pipelines and stages:
+2. List open deals:
+3. Find a person:
+4. Read a person's history:
+5. Add a lead:
+6. Log a note:
+7. Tasks:
+8. Move a stage:
+9. Update a field:
+- Confirmations: (waived for this check's own changes, or not)
 
 ## Pipelines
 
@@ -72,32 +93,19 @@ Tick the ones Jane uses. Anything not ticked is skipped.
 - [x] Quiz tool: ScoreApp
 - [x] Email marketing: Kit
 - [x] Meeting notes: Fathom, and Google Meet notes from gemini-notes@google.com
-- [x] LinkedIn: Unipile (or: Kondo, Business plan, with a Kondo tab open in Chrome during the run; or: none)
+- [x] LinkedIn: Unipile, set up by LinkedCoach (or: none)
 - [ ] LinkedIn in a browser
 - [ ] Documents folder
 - [x] Payment emails from: Stripe
 
-## LinkedIn details
+## LinkedIn details (Unipile only)
 
-Fill in the part for the route Jane uses and leave the other out.
-
-**If LinkedIn is read through Unipile**
+Leave this section out if LinkedIn is none.
 
 - My LinkedIn account in Unipile: Jane Example (acc_xxxxxxxx). The run reads it and may draft for it.
 - Team accounts to read (optional, read only, never drafted on): Sam Helper (acc_yyyyyyyy), who sends Jane's website outreach. Replies go in the report under Sam's name.
 - Company page inboxes to read (optional): none
 - Most LinkedIn profiles looked up per run: 20
-
-**If LinkedIn is read through Kondo**
-
-- My LinkedIn profile URN: 123456789
-- Most chats Jane fetches from LinkedIn per run: 5
-- Stage labels the run manages (Kondo label name, then CRM stage):
-  - Awaiting reply: Jane has made a first approach and they haven't replied yet
-  - In conversation: a real back-and-forth, no call offered yet
-  - Call booked: Call booked
-  - Won / Lost: only once the CRM item is closed
-- My own labels the run never touches: Hot lead, DO NOT MESSAGE, Other
 
 ## What already happens automatically
 
@@ -113,7 +121,7 @@ So drafts never repeat it.
 ## Drafting
 
 - Voice: the "jane-voice" skill (or: the Google Doc "Jane Voice Profile")
-- Drafts on: email, LinkedIn (with Unipile, LinkedIn drafts go in the report and a CRM task for Jane to copy and send; with Kondo, into the Kondo chat)
+- Drafts on: email, LinkedIn (LinkedIn only with Unipile: drafts go in the report and a CRM task for Jane to copy and send)
 - Most drafts per run: 5
 - Booking link: https://calendly.com/jane-example/discovery
 - Email sign-off: none; Gmail adds my signature
@@ -121,7 +129,7 @@ So drafts never repeat it.
 
 ## Clean-up
 
-- Mode: preview only (or: allowed)
+- Mode: preview only (or: allowed, Less Annoying CRM only. In every other CRM clean-up is always a report.)
 
 ## Documents (optional)
 
@@ -131,7 +139,7 @@ So drafts never repeat it.
 
 ## Never contact
 
-- (names, emails or LinkedIn URLs of anyone the run must never draft for. With Unipile this list is the only do-not-message record; with Kondo, a DO NOT MESSAGE label also counts.)
+- (names, emails or LinkedIn URLs of anyone the run must never draft for. This list is the only do-not-message record.)
 
 ## Anything else
 

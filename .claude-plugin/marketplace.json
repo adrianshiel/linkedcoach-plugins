@@ -9,7 +9,7 @@
     {
       "name": "pipeline-check",
       "source": "./plugins/pipeline-check",
-      "description": "A daily check of your sales pipeline: keeps your CRM up to date from every channel, tells you who to follow up with today, and drafts the replies in your voice. Never sends anything."
+      "description": "A daily check of your sales pipeline for Less Annoying CRM, HubSpot and other CRMs with a Claude connector: keeps your CRM up to date from every channel, tells you who to follow up with today, and drafts the replies in your voice. Never sends anything."
     },
     {
       "name": "my-voice",
