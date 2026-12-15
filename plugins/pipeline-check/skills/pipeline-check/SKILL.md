@@ -65,9 +65,9 @@ Check each person's location first (see **Where leads are**). For each one you k
 
 ### 3. Read every channel for every open lead
 
-For EVERY person with an open deal, and everyone new from step 2, read every channel the settings switch on. Look at the last 24 hours (72 hours on a Monday) for new events, but also find the latest real contact on each channel, however old, so the day counts in step 5 are right. `references/apps.md` has the method for each app, including how to find a lead's LinkedIn chat.
+For EVERY person with an open deal, and everyone new from step 2, read every channel the settings switch on. Look at the last 24 hours (72 hours on a Monday) for new events, but also find the latest real contact on each channel, however old, so the day counts in step 6 are right. `references/apps.md` has the method for each app, including how to find a lead's LinkedIn chat.
 
-For anyone at a proposal stage, search email for payment emails from the payment providers the settings list.
+For anyone at a proposal stage, anyone who has signed an agreement, and anyone a note says has promised to pay, check whether the money has arrived: search email for payment emails from the providers the settings list, and if the settings switch on a payment tool (such as the Stripe connector), read its recent payments as `references/apps.md` says. Match by name as well as email, because people often pay from a different address.
 
 For each real event, log one short note: what happened, which channel (and which LinkedIn account, if the settings list more than one), and the next step. Check recent notes first so you never log the same thing twice. When you find something that contradicts an earlier note, start the note with "CORRECTION". If the user promised something ("I'll send you X", "let's speak after the 15th"), create a task, due the next working day or on the date they gave, unless an open task for it already exists.
 
@@ -75,9 +75,26 @@ For each real event, log one short note: what happened, which channel (and which
 
 Use the stage-move rules in the settings. Without a rule for a situation, don't move anything; flag it instead. Typical rules: a new booking moves to the call-booked stage; a call that has happened moves on from call-booked; a proposal sent moves to the proposal stage.
 
-Never move anything to a won or lost stage, except where an open CRM task records the user's own decision to close someone on a date that has passed with no reply on any channel. Suggest closes in the report instead, with the reason. Only suggest a win once the money has arrived (a payment email, or the user saying so). A signed agreement is not enough.
+Check the stage against the person's whole history, not only today's events: a rule that should have fired on an earlier day and didn't (a plan sent last week to someone still at follow up) is applied now, with a note saying when it happened.
 
-### 5. Decide who needs the user today
+**Closing deals.** Move a deal to its won or lost stage only on clear evidence, and write the evidence in the move's note:
+
+- **Won:** the money has arrived. That means a successful payment in the payment tool, or a payment email, that names the person; or the user saying so. A signed agreement, an invoice sent or a promise to pay is not enough, and neither is a failed or incomplete payment. If the person has open deals in more than one pipeline, close only the one the payment is for and flag the others.
+- **Lost:** the person has said no in writing on any channel ("not interested", "this isn't a need I have", "we're going to hold off"), or an open CRM task records the user's own decision to close them on a date that has passed with no reply on any channel. "Not now", "after the holidays" or "I'll come back to you" is not a no: leave the deal open and make sure its next-action task is dated for when they said.
+- Anything less clear: don't close. Suggest it under "Needs your decision" with the reason.
+
+If the settings say closing is **suggest only**, close nothing except a dated close the user decided in a task, and suggest the rest under "Needs your decision".
+
+### 5. Give every open deal a next action
+
+Every open deal must have an open CRM task (job 7) for its next action, so nobody drops out of sight. After steps 3 and 4:
+
+- Tick off any open task whose action has clearly been done (the email or message went, the call happened), and if the deal is still open, create the next one.
+- For every open deal with no open task, create one. Start its name with the person's first name and say the action (for example "Sam: no reply since the 2 Dec follow-up. Final nudge or close?"). Make it due when the stage's follow-up wait in the settings ends, on the date the person gave, or the next working day if the wait has already passed. Put the last real contact (date, channel, what was said) in the description.
+- Don't create a second task for an action that already has one. Skip pipelines the settings exempt from next actions (for example a workshop pipeline), and closed deals.
+- If the CRM has no task tool, list the deals with no next action under "Needs your decision" instead.
+
+### 6. Decide who needs the user today
 
 Count days since the last real contact on ANY channel, whichever is latest: email, LinkedIn including archived chats, messages recorded in CRM notes (WhatsApp, text, phone), calls. A CRM's own "last activity" date is not real contact: it can move when a task is created or a record is edited. Put someone on the list when their stage's follow-up wait in the settings has passed. Also list:
 
@@ -92,7 +109,7 @@ Rank by money and warmth: people who've had a call or seen a proposal come first
 
 Replies that arrived on a LinkedIn account the settings mark as read only (a team member's account) go in the report under that person's name, not on the user's Today list, unless the settings say otherwise.
 
-### 6. Draft replies
+### 7. Draft replies
 
 Draft only if the settings name a voice source (a skill or a document) and you can load it. Load it before writing anything. If you can't, write no drafts, still produce the Today list, and say under "Couldn't check" that the voice wasn't available.
 
@@ -128,7 +145,8 @@ For the rest of the run, put notes, tasks and moves on the record that looks rig
 
 - Never send an email or a message on any channel, and never send, accept or withdraw a LinkedIn invitation. With Unipile, never call the tools `references/apps.md` lists as never used.
 - In the CRM, use only the tools the CRM card allows (or the settings' tool map). Never call any tool that deletes, archives, merges, imports, sends, publishes, charges or changes the CRM's setup (pipelines, stages, fields), except Less Annoying CRM's three guarded clean-up tools as its card allows.
-- Never close a deal, except a dated close the user already decided in a CRM task.
+- Close a deal only on the evidence step 4 asks for, and never on a guess.
+- Payment tools are read only: never create, change, refund or charge anything in them.
 - Don't invent facts. If something is unclear, flag it rather than guessing.
 - Leave existing clients' delivery work alone. This is about the sales pipeline only.
 - Never write to a sheet or document the settings mark as read only.
@@ -141,12 +159,12 @@ End with a short report: direct, in the user's language from the settings, no pr
 - **Today:** the ranked list. For each: name, pipeline and stage, days waiting, the channel of the last contact, what to do, and "email draft ready" or "LinkedIn draft below" if you drafted one.
 - **LinkedIn replies to send:** for each draft, the person's name, then the full chat link on its own line exactly as "Chat links" in `references/apps.md` describes, then the full draft text, ready to copy into LinkedIn.
 - **Team LinkedIn accounts:** replies on read-only accounts, one line each: whose account, who replied, what they said in a few words, and what you logged.
-- **Updated in the CRM:** one line per change you made (added, moved, note, task, field).
-- **Needs your decision:** suggested closes, leads outside the accepted locations, jobs this CRM couldn't do, unclear cases. End it with "Clean-up found (nothing deleted)" in report mode, or "Clean-up done" in allowed mode: one line each saying what would be or was removed, what was kept and what was copied across.
+- **Updated in the CRM:** one line per change you made (added, moved, closed with the evidence, note, task, field). If you created more than 10 next-action tasks, give the count and the names on one line.
+- **Needs your decision:** closes you suggested but didn't make, with the reason, leads outside the accepted locations, jobs this CRM couldn't do, unclear cases. End it with "Clean-up found (nothing deleted)" in report mode, or "Clean-up done" in allowed mode: one line each saying what would be or was removed, what was kept and what was copied across.
 - **Couldn't check:** any source that failed or wasn't available, one line each.
 
 If you wrote drafts, finish with this exact line, and only if it's true: "Drafts written with the voice loaded."
 
 If there's nothing in Today, nothing needs a decision and no clean-up, the whole report is one line saying the pipeline is up to date.
 
-Always end the report with this exact line, on its own, so the user can see which playbook ran: "Pipeline Check playbook 0.4.2"
+Always end the report with this exact line, on its own, so the user can see which playbook ran: "Pipeline Check playbook 0.5.0"

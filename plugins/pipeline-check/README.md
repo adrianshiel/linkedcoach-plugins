@@ -5,9 +5,10 @@ A daily check of your sales pipeline, run by Claude on a schedule. Each run:
 1. Reads your CRM pipelines and open tasks.
 2. Catches new leads from your quiz, booking tool, email, forms and LinkedIn, and adds anyone missing.
 3. Reads every channel for every open lead before deciding anything: CRM notes, email, LinkedIn (including archived chats), email marketing, meeting notes, calendar and bookings.
-4. Logs notes and tasks, and moves stages only on clear evidence.
-5. Drafts up to 5 replies in your voice: email drafts in your inbox, and LinkedIn replies in the report if LinkedCoach has connected your LinkedIn. It never sends anything.
-6. Reports back: who to follow up with today, what it changed, what needs your decision, and anything it couldn't check.
+4. Logs notes and tasks, moves stages only on clear evidence, and marks deals won when the money has arrived (payment tool or payment email) or lost when the person has said no in writing.
+5. Makes sure every open deal has a task for its next action, so nobody drops out of sight.
+6. Drafts up to 5 replies in your voice: email drafts in your inbox, and LinkedIn replies in the report if LinkedCoach has connected your LinkedIn. It never sends anything.
+7. Reports back: who to follow up with today, what it changed, what needs your decision, and anything it couldn't check.
 
 ## Which CRMs it works with
 
@@ -42,7 +43,7 @@ Every report ends with "Pipeline Check playbook" and a version number. If that l
 
 ## Your data and your CRM
 
-The check reads the apps you connect in Claude, using your own connections. It writes notes, tasks, new leads and stage changes to your CRM, and drafts to your email. It never sends a message, never deletes anything, and never changes your CRM's setup (pipelines, stages, fields). The one exception is Less Annoying CRM's three guarded clean-up tools, which only preview until you switch them on in your settings.
+The check reads the apps you connect in Claude, using your own connections. It writes notes, tasks, new leads and stage changes (including won and lost, on clear evidence only, unless your settings say suggest only) to your CRM, and drafts to your email. It reads payment tools such as Stripe but never changes anything in them. It never sends a message, never deletes anything, and never changes your CRM's setup (pipelines, stages, fields). The one exception is Less Annoying CRM's three guarded clean-up tools, which only preview until you switch them on in your settings.
 
 Always run the test that changes nothing first, and read a few reports before relying on it. The plugin is provided as is.
 

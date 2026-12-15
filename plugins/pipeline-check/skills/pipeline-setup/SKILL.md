@@ -38,7 +38,7 @@ If there's more than one, ask which CRM they keep their sales pipeline in. If th
 **Everything else.** List, in one short message, which of these are connected and which aren't:
 
 - **Required:** Google Drive.
-- **Lead sources and channels:** email (Gmail or Outlook), calendar, booking tool (Calendly, OnceHub or similar), quiz tool (ScoreApp or similar), email marketing (Kit or similar), meeting notes (Fathom, Wispr Flow, Fireflies, Otter, Google Meet notes by email), payment emails.
+- **Lead sources and channels:** email (Gmail or Outlook), calendar, booking tool (Calendly, OnceHub or similar), quiz tool (ScoreApp or similar), email marketing (Kit or similar), meeting notes (Fathom, Wispr Flow, Fireflies, Otter, Google Meet notes by email), payment emails, and a payment tool connector (for example Stripe) if one is connected.
 
 If Google Drive is missing, ask them to connect it and start again. Ask which apps they use for leads that aren't connected yet, and let them connect those now. If a new app's tools don't appear in this chat, tell them to start a new chat and say "set up my pipeline check" again. Anything they don't use is switched off in the settings.
 
@@ -75,7 +75,11 @@ Propose these four, mapped to their stage names, and ask which to keep:
 - They sent a proposal: move to their proposal stage.
 - A lead from a discarded location: move to not qualified with a note.
 
-Anything not listed is flagged in the report, never moved. Wins and losses are never automatic. If their CRM can't move stages (another CRM with job 8 not available), skip this step and say moves will be suggested in the report.
+Anything not listed is flagged in the report, never moved. If their CRM can't move stages (another CRM with job 8 not available), skip this step and say moves will be suggested in the report.
+
+Then explain closing in plain words and ask which they want: "The check marks a deal won when the money has arrived (a payment in Stripe or a payment email naming the person, never just a signed agreement), and lost when the person has said no in writing. Anything less clear it suggests instead. Or it can suggest every close and leave them all to you." Write their choice under **Closing deals**: "on clear evidence" or "suggest only".
+
+Also tell them the check keeps a next-action task on every open deal, creating one when a deal has none. Ask whether any pipeline should be left out (a workshop or newsletter pipeline, for example) and write the answer under **Next actions**.
 
 ## 5. Where leads come from
 

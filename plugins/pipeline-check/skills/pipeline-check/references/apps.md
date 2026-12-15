@@ -7,7 +7,7 @@ Use only the apps the settings switch on. Each section says what to look for and
 - Search threads to or from each lead, including threads where they're only copied in.
 - Meeting notes that arrive by email (for example Google Meet notes from gemini-notes@google.com) count as meeting notes: read them.
 - New enquiries: replies to the user's offers, website enquiries, partner enquiries. Skip newsletters, notifications and suppliers.
-- Payment emails: search for the providers the settings list (for example Stripe, PayPal, Payfunnels, Mercury) for anyone at a proposal stage.
+- Payment emails: search for the providers the settings list (for example Stripe, PayPal, Payfunnels, Mercury) for anyone at a proposal stage, anyone who has signed, and anyone who has promised to pay. Payment emails don't always arrive, and the payer's address is often not the one in the CRM, so where the settings switch on a payment tool, check it too (see **Payment tools**).
 - Drafts: check existing drafts before creating one, so there's never a second draft for the same person. If a draft contains a link that starts with a redirect (google.com/url, safelinks), say the link needs replacing.
 
 ## Calendar
@@ -61,7 +61,7 @@ When you find a classic chat and the contact's LinkedIn chat thread field is emp
 
 **Team accounts.** Read them the same way, never draft on them, and say in each CRM note whose account the conversation is on.
 
-**Drafts.** LinkedIn has no draft folder through Unipile. Drafts go in the report and in a CRM task, as the skill's step 6 says.
+**Drafts.** LinkedIn has no draft folder through Unipile. Drafts go in the report and in a CRM task, as the skill's step 7 says.
 
 **Chat links.** For a classic chat, the link is `https://www.linkedin.com/messaging/thread/` + the chat ID without `CLASSIC_` + `/`, with every `=` in the ID written as `%3D`, for example `https://www.linkedin.com/messaging/thread/2-MDIy...XzEwMA%3D%3D/`. Write it out in full, starting with https://, as plain text on its own line: never only the ID, never shortened, never hidden behind link text. Writing `=` as `%3D` stops the link being cut off when it's clicked; LinkedIn opens both forms. For a Sales Navigator chat, give the person's full profile link instead and say the conversation is in the Sales Navigator inbox.
 
@@ -70,6 +70,15 @@ When you find a classic chat and the contact's LinkedIn chat thread field is emp
 ## LinkedIn in a browser
 
 Only if the settings switch it on and browser tools are available in the run. With Unipile, use the browser only for what a Unipile profile lookup couldn't give you. Use it to check a lead's profile, headline, location, recent activity and website. Read only: never send messages, connection requests, likes, comments or follows, and keep it to the profiles you need (about 20 a run at most). Work in a new tab and leave the user's tabs alone. If no browser is available, say so in one line under "Couldn't check".
+
+## Payment tools (Stripe or similar)
+
+Only if the settings switch one on. Read only: never create, change, refund or charge anything.
+
+- **Stripe connector:** call `list_available_accounts_or_orgs` once and use the account the settings name (or the only live one). Then `stripe_api_read` with operation `GetCharges`, `limit` 100 and `created` `gte` the Unix time 45 days ago. Never call `stripe_api_write` or any other Stripe tool that changes something.
+- A payment counts only when `status` is "succeeded" and `paid` is true. Failed, blocked or incomplete attempts are not payments, but they are worth a note (the person is trying to pay and something is in the way).
+- Match each payment to a person by the billing name, the receipt email, and any name in the description or metadata. People often pay from a different email address, so a name match with a matching amount is enough to look closer; confirm it against what was agreed (amount, date) before you close anything.
+- Note the amount, currency and date in the CRM note, and use the payment as the evidence for a win (skill step 4).
 
 ## Documents (Google Drive or similar)
 

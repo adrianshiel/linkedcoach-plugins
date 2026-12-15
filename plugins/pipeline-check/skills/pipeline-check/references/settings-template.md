@@ -70,6 +70,15 @@ One line per rule. Anything not listed is flagged, not moved.
 - Jane sent a proposal (email subject or body says proposal, usually with an attachment): move to Proposal sent.
 - A lead outside the accepted locations who is in the Sales pipeline: move to Not qualified with a note.
 
+## Closing deals
+
+- Mode: on clear evidence (the default: the money has arrived = won; a written no = lost; anything less is suggested, not closed). Or: suggest only (the run closes nothing except a dated close Jane decided in a CRM task).
+
+## Next actions
+
+- Every open deal keeps an open CRM task for its next action: ON
+- Pipelines exempt (optional): Workshops
+
 ## Where leads come from
 
 One line per source: the app, what to look for, and which pipeline and stage a new person goes into.
@@ -101,6 +110,7 @@ One line per app, starting with ON or OFF in capitals. Don't use tick boxes: Goo
 - OFF: LinkedIn in a browser
 - OFF: Documents folder
 - ON: Payment emails from: Stripe
+- ON: Payment tool: Stripe connector, read only (account: Jane Example LLC)
 
 ## LinkedIn details (Unipile only)
 
