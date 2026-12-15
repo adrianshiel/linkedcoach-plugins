@@ -12,6 +12,7 @@ You're setting up the daily pipeline check (the `pipeline-check` skill) for this
 - Work out as much as you can from the user's CRM and apps first, then ask them to confirm or correct. Never make them type what you can read.
 - Ask in small batches. Use multiple-choice questions where there are clear options; otherwise ask in plain text, at most three questions at a time.
 - Use the user's own names for things (their pipeline names, stage names, quiz names).
+- Never say or write the word Unipile, in the chat or in the settings document, unless the Unipile tools are in this chat. Without them, LinkedIn is simply not connected.
 - Write nothing to the CRM or any app during setup. The only things you create are the settings document and, at the end, the scheduled task.
 - The settings template (`skills/pipeline-check/references/settings-template.md` in this plugin) shows every section of the settings document, with an example. The document you write must follow it section by section, using the same headings.
 - The CRM cards in `skills/pipeline-check/references/crm/` say how the check uses each CRM. Read the card for the user's CRM before step 3.
@@ -102,7 +103,7 @@ If the Unipile tools (`listAccounts`, `getInboxChatsList` and so on) are in this
 6. Explain in one line: LinkedIn has no draft folder, so LinkedIn drafts arrive in the daily report and as a CRM task, ready to copy into LinkedIn and send.
 7. Ask whether anyone must never be messaged on LinkedIn, and add them to **Never contact**.
 
-If the Unipile tools aren't here, write "LinkedIn: none" and tell them in one line: "LinkedIn isn't part of this setup, so the check won't read your LinkedIn messages. LinkedCoach can connect it for you." Don't set up any other route to LinkedIn.
+If the Unipile tools aren't here, write "OFF: LinkedIn" and tell them in one line: "LinkedIn isn't part of this setup, so the check won't read your LinkedIn messages. LinkedCoach can connect it for you." Don't set up any other route to LinkedIn.
 
 ## 8. What already happens automatically
 
@@ -115,7 +116,7 @@ Ask whether they talk to leads on WhatsApp, text or phone. The check can't read 
 ## 10. Drafting
 
 1. **Voice:** look for a voice skill in this chat (for example `my-voice`), or search their Google Drive for a voice profile (titles containing "Voice Rules", "Voice Profile" or "Voice"). Confirm which one. If there's none, say drafts will be switched off until a voice profile exists, and leave the Today list and CRM updates on.
-2. Which channels to draft on: email, and LinkedIn only if it's connected through Unipile.
+2. Which channels to draft on: email, and LinkedIn only if it's connected (step 7).
 3. Most drafts per run: 5 unless they want fewer.
 4. Email sign-off: usually none, because their email adds the signature. Ask.
 5. Phrases never to use. Always include "just checking in", "just touching base", "just following up"; add any of theirs.

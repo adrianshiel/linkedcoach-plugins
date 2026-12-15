@@ -47,7 +47,7 @@ Never tell the user to send an existing draft you haven't read. If you mention a
 ## Tools
 
 - **CRM:** as the CRM card says. Start with job 1.
-- **LinkedIn:** the settings say **Unipile** or **none**. With Unipile, follow its section in `references/apps.md`. If the settings say Unipile but its tools aren't in this run, or every call to it fails, say so in one line under "Couldn't check" and treat LinkedIn as unread: don't count anyone as silent on LinkedIn and don't draft on LinkedIn. With none (or if the settings still name Kondo, which this check no longer reads), treat LinkedIn as unread in the same way, and say once under "Couldn't check": "LinkedIn isn't connected, so LinkedIn conversations weren't checked."
+- **LinkedIn:** the settings say **Unipile** or **none**. With Unipile, follow its section in `references/apps.md`. If the settings say Unipile but its tools aren't in this run, or every call to it fails, say so in one line under "Couldn't check" and treat LinkedIn as unread: don't count anyone as silent on LinkedIn and don't draft on LinkedIn. With none (or if the settings still name Kondo, which this check no longer reads), treat LinkedIn as unread in the same way, and say once under "Couldn't check": "LinkedIn isn't connected, so LinkedIn conversations weren't checked." When LinkedIn is off, never mention Unipile anywhere in the report.
 - **Every other app** (email, calendar, booking tool, quiz tool, email marketing, meeting notes, browser, documents, payments): use only the ones the settings switch on (marked ON, or listed with the app's name; an app listed with no name and no ON is off), and follow `references/apps.md` for how to read each one safely. If the settings switch an app on but its tools aren't in this run, say so in one line under "Couldn't check".
 - If a connector fails, carry on with the rest and say which source you couldn't check. Never retry a failing tool more than twice.
 
@@ -149,4 +149,4 @@ If you wrote drafts, finish with this exact line, and only if it's true: "Drafts
 
 If there's nothing in Today, nothing needs a decision and no clean-up, the whole report is one line saying the pipeline is up to date.
 
-Always end the report with this exact line, on its own, so the user can see which playbook ran: "Pipeline Check playbook 0.4.1"
+Always end the report with this exact line, on its own, so the user can see which playbook ran: "Pipeline Check playbook 0.4.2"

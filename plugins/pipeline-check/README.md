@@ -24,7 +24,7 @@ A daily check of your sales pipeline, run by Claude on a schedule. Each run:
 - Your CRM connected in Claude (see above).
 - The apps you use for leads connected in Claude (for example Gmail, Google Calendar, Calendly, ScoreApp, Kit and your meeting-notes tool).
 - A voice profile if you want drafts (the My Voice plugin builds one with you).
-- LinkedIn is optional: LinkedCoach connects your LinkedIn account through Unipile as part of working together. Without it, the check works on everything else and says LinkedIn wasn't checked.
+- LinkedIn is optional: LinkedCoach can connect your LinkedIn as part of working together. Without it, the check works on everything else and says LinkedIn wasn't checked.
 
 ## Set it up
 
@@ -48,4 +48,4 @@ Always run the test that changes nothing first, and read a few reports before re
 
 **Less Annoying CRM connector:** it runs at crm.linked.coach. Your CRM key is checked with Less Annoying CRM when you connect, then stored encrypted inside your own sign-in. It is only used to reach your own CRM, and is never shared with other clients. To cut access off at any time, delete the key in Less Annoying CRM.
 
-**LinkedIn through Unipile:** it only reads LinkedIn. It never sends a message or a connection request.
+**LinkedIn, when LinkedCoach connects it:** the check only reads LinkedIn. It never sends a message or a connection request.

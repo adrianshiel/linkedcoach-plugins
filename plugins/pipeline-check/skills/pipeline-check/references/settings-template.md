@@ -97,7 +97,7 @@ One line per app, starting with ON or OFF in capitals. Don't use tick boxes: Goo
 - ON: Quiz tool: ScoreApp
 - ON: Email marketing: Kit
 - ON: Meeting notes: Fathom, and Google Meet notes from gemini-notes@google.com
-- ON: LinkedIn: Unipile, set up by LinkedCoach (or OFF: LinkedIn)
+- ON: LinkedIn: Unipile, set up by LinkedCoach (without it: OFF: LinkedIn, and no other mention of Unipile anywhere in the document)
 - OFF: LinkedIn in a browser
 - OFF: Documents folder
 - ON: Payment emails from: Stripe
@@ -125,7 +125,7 @@ So drafts never repeat it.
 ## Drafting
 
 - Voice: the "jane-voice" skill (or: the Google Doc "Jane Voice Profile")
-- Drafts on: email, LinkedIn (LinkedIn only with Unipile: drafts go in the report and a CRM task for Jane to copy and send)
+- Drafts on: email, LinkedIn (LinkedIn only when it's connected: drafts go in the report and a CRM task for Jane to copy and send)
 - Most drafts per run: 5
 - Booking link: https://calendly.com/jane-example/discovery
 - Email sign-off: none; Gmail adds my signature
