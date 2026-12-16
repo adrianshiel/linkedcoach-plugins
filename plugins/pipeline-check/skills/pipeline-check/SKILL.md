@@ -90,7 +90,7 @@ If the settings say closing is **suggest only**, close nothing except a dated cl
 Every open deal must have an open CRM task (job 7) for its next action, so nobody drops out of sight. After steps 3 and 4:
 
 - Tick off any open task whose action has clearly been done (the email or message went, the call happened), and if the deal is still open, create the next one.
-- For every open deal with no open task, create one. Start its name with the person's first name and say the action (for example "Sam: no reply since the 2 Dec follow-up. Final nudge or close?"). Make it due when the stage's follow-up wait in the settings ends, on the date the person gave, or the next working day if the wait has already passed. Put the last real contact (date, channel, what was said) in the description.
+- For every open deal with no open task, create one. Start its name with the person's first name and say the action (for example "Sam: no reply since the 2 Dec follow-up. Final nudge or close?"). Make it due when the stage's follow-up wait in the settings ends, on the date the person gave, or the next working day if the wait has already passed. Put the last real contact (date, channel, what was said) in the description, and when the conversation is on LinkedIn, the full chat link (see "Chat links" in `references/apps.md`).
 - Don't create a second task for an action that already has one. Skip pipelines the settings exempt from next actions (for example a workshop pipeline), and closed deals.
 - If the CRM has no task tool, list the deals with no next action under "Needs your decision" instead.
 
@@ -154,11 +154,15 @@ For the rest of the run, put notes, tasks and moves on the record that looks rig
 
 ## Report
 
-End with a short report: direct, in the user's language from the settings, no preamble, no praise, light structure. Use these sections and leave out any that are empty:
+End with a short report: direct, in the user's language from the settings, no preamble, no praise, light structure.
 
-- **Today:** the ranked list. For each: name, pipeline and stage, days waiting, the channel of the last contact, what to do, and "email draft ready" or "LinkedIn draft below" if you drafted one.
+Every time the report mentions a LinkedIn conversation, in any section and on any account (the user's own or a team member's), give the full chat link on its own line straight after the person's name, exactly as "Chat links" in `references/apps.md` describes. That covers people on the Today list whose last contact or next step is on LinkedIn, team account replies, LinkedIn messages under "Needs your decision", and drafts. The user should never have to search LinkedIn for a conversation the report names. If you couldn't find the chat, say so in place of the link.
+
+Use these sections and leave out any that are empty:
+
+- **Today:** the ranked list. For each: name, pipeline and stage, days waiting, the channel of the last contact, what to do, and "email draft ready" or "LinkedIn draft below" if you drafted one. When the last contact or the next step is on LinkedIn, the chat link goes on its own line under the entry.
 - **LinkedIn replies to send:** for each draft, the person's name, then the full chat link on its own line exactly as "Chat links" in `references/apps.md` describes, then the full draft text, ready to copy into LinkedIn.
-- **Team LinkedIn accounts:** replies on read-only accounts, one line each: whose account, who replied, what they said in a few words, and what you logged.
+- **Team LinkedIn accounts:** replies on read-only accounts, one line each: whose account, who replied, what they said in a few words, and what you logged, then the chat link on its own line.
 - **Updated in the CRM:** one line per change you made (added, moved, closed with the evidence, note, task, field). If you created more than 10 next-action tasks, give the count and the names on one line.
 - **Needs your decision:** closes you suggested but didn't make, with the reason, leads outside the accepted locations, jobs this CRM couldn't do, unclear cases. End it with "Clean-up found (nothing deleted)" in report mode, or "Clean-up done" in allowed mode: one line each saying what would be or was removed, what was kept and what was copied across.
 - **Couldn't check:** any source that failed or wasn't available, one line each.
@@ -167,4 +171,4 @@ If you wrote drafts, finish with this exact line, and only if it's true: "Drafts
 
 If there's nothing in Today, nothing needs a decision and no clean-up, the whole report is one line saying the pipeline is up to date.
 
-Always end the report with this exact line, on its own, so the user can see which playbook ran: "Pipeline Check playbook 0.5.0"
+Always end the report with this exact line, on its own, so the user can see which playbook ran: "Pipeline Check playbook 0.5.1"
