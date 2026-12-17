@@ -1,0 +1,10 @@
+{
+  "name": "connections-scoring",
+  "displayName": "Connections Scoring",
+  "version": "0.1.0",
+  "description": "Scores your LinkedIn connections against your best clients and gives you a ranked list of who to talk to first, loaded into your CRM through the Pipeline Check or saved as a spreadsheet. Never sends anything.",
+  "author": {
+    "name": "LinkedCoach",
+    "url": "https://linked.coach"
+  }
+}
