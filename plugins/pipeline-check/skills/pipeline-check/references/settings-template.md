@@ -131,6 +131,7 @@ So drafts never repeat it.
 ## Other channels I use with leads
 
 - WhatsApp with some leads. Their CRM notes say so. The run can't read it and never drafts for it.
+  (If LinkedCoach has connected WhatsApp through Unipile instead: "WhatsApp with some leads: read it through Unipile, read only, never draft. My WhatsApp account is +44 7700 900000 (acc_xxxxxxxx).")
 
 ## Drafting
 

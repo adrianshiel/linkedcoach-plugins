@@ -115,7 +115,7 @@ If email marketing is connected, list their sequences and automations and ask wh
 
 ## 9. Other channels
 
-Ask whether they talk to leads on WhatsApp, text or phone. The check can't read those; it lists those people as "check WhatsApp" instead of drafting.
+Ask whether they talk to leads on WhatsApp, text or phone. The check can't read text or phone; it lists those people as "check WhatsApp" (or that channel) instead of drafting. If the Unipile tools are in this chat and `listAccounts` shows a WhatsApp account that is "running", the check can read WhatsApp, read only: write the WhatsApp line with the account's number and ID, as the template shows, and tell them the check reads WhatsApp but never drafts there, and that it finds each lead's chat by the phone number in the CRM first, then by name.
 
 ## 10. Drafting
 
