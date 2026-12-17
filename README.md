@@ -6,6 +6,7 @@ Plugins that LinkedCoach installs for its clients and team.
 | --- | --- |
 | [Pipeline Check](plugins/pipeline-check) | A daily check of your sales pipeline. It keeps your CRM up to date from email, LinkedIn, calls and your marketing tools, tells you who to follow up with today, and drafts the replies in your voice. It never sends anything. |
 | [My Voice](plugins/my-voice) | Claude writes in your voice, logs every correction you make, and reviews the log with you each week so your rules keep improving. Nothing in your rules changes without your yes. |
+| [Connections Scoring](plugins/connections-scoring) | Scores your LinkedIn connections against your best clients and gives you a ranked list of who to talk to first, in your CRM or a spreadsheet. It never sends anything. |
 
 ## Add this marketplace to Claude
 
